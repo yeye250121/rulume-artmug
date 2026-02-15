@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menu Scroll Layout</title>
+
+  <!-- 스타일(분리된 CSS 파일) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- ======================
+       메뉴 리스트 (상단)
+       - 역할: 메뉴 버튼 표시, 각 섹션으로 스크롤 이동
+  ======================= -->
+  <div class="menu-list" id="menuList">
+    <div class="menu-title">MENU LIST</div>
+    <div class="menu-buttons">
+      <button class="menu-btn" data-target="menu1">포트폴리오</button>
+      <button class="menu-btn" data-target="menu2">일러스트 샘플</button>
+      <button class="menu-btn" data-target="menu3">리깅 샘플</button>
+      <button class="menu-btn" data-target="menu4">가격 안내</button>
+      <button class="menu-btn" data-target="menu5">작업 과정</button>
+      <button class="menu-btn" data-target="menu6">안내 사항</button>
+      <button class="menu-btn" data-target="menu7">신청 양식</button>
+    </div>
+  </div>
+
+  <!-- ======================
+       MENU 1 : 포트폴리오 (Showcase)
+       - 역할: 동영상 슬라이더(iframe), 설명 텍스트, 데이터 보관(div.showcase-data)
+  ======================= -->
+  <section id="menu1" class="menu-section">
+    <div class="menu-header">
+      포트폴리오 <span>Showcase</span>
+    </div>
+
+    <div class="menu-content">
+
+      <!-- 쇼케이스 래퍼: 좌/우 버튼 + 중앙 캐러셀 -->
+      <div class="showcase-wrapper">
+
+        <button class="showcase-btn prev" aria-label="이전 영상">‹</button>
+        <button class="showcase-btn next" aria-label="다음 영상">›</button>
+
+        <div class="showcase-carousel">
+
+          <div class="carousel-item prev"> 
+            <iframe
+                title="prev video"
+                loading="lazy"
+                allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+
+          <div class="carousel-item current">
+            <iframe
+                title="current video"
+                loading="lazy"
+                allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+
+          <div class="carousel-item next">
+            <iframe
+                title="next video"
+                loading="lazy"
+                allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- 영상 설명 영역 -->
+      <div class="showcase-desc">
+        현재 영상에 대한 설명 텍스트
+      </div>
+
+      <!-- 실제 데이터: 영상 URL + 설명 HTML
+           - 역할: JS가 읽어와서 iframe.src와 설명을 업데이트함
+           - hidden 처리로 화면에 직접 노출 안됨 -->
+      <div class="showcase-data" hidden>
+        <div
+          data-video="https://www.youtube.com/embed/RCWHj2ymAzU?si=DM_3YwNy0tud5nQN"
+          data-desc="<strong>모델 판매 완료</strong><br>">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================
+       MENU 2 : 일러스트 샘플
+       - 역할: 샘플 이미지 표시
+  ======================= -->
+  <section id="menu2" class="menu-section">
+    <div class="menu-header">
+      일러스트 샘플 <span>Illustration</span>
+    </div>
+
+    <div class="menu-content">
+
+      <div class="illustration-grid">
+        <div class="illust-item">
+          <img src="images/sample1.png" alt="샘플1">
+        </div>
+
+        <div class="illust-item">
+          <img src="images/sample2.png" alt="샘플2">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================
+       MENU 3 : 리깅 샘플
+       - 역할: GIF 리깅 샘플 표시
+  ======================= -->
+  <section id="menu3" class="menu-section">
+    <div class="menu-header">리깅 샘플 <span>Live2D</span></div>
+    <div class="menu-content">
+      <div class="illustration-grid">
+        <div class="illust-item"><img src="images/1.gif" alt="rig1"></div>
+        <div class="illust-item"><img src="images/2.gif" alt="rig2"></div>
+        <div class="illust-item"><img src="images/3.gif" alt="rig3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================
+       MENU 4 : 가격 안내
+       - 역할: 가격 카드(대형 캡슐) 표시
+  ======================= -->
+  <section id="menu4" class="menu-section">
+    <div class="menu-header">가격 안내 <span>Price</span></div>
+    <div class="menu-content">
+
+      <!-- 대형 캡슐 리스트 -->
+      <div class="big-capsule-list">
+        <div class="big-capsule">
+          <font color="#6f5053"><strong>일러스트+리깅</strong><br>
+          <s>1,300,000원</s><strong> 700,000원</strong></font><br>
+          <div class="big-capsule-content">
+            <br><strong>-일러스트-</strong><br><br>
+            <strong>·</strong> 디자인 시안 3개중 택 1<br>
+            <strong>·</strong> 버츄얼 캐릭터 일러스트 PNG<br>
+            <strong>·</strong> 파츠 분리 PSD파일<br><br>
+            
+            <strong>-리깅-</strong><br><br>
+            <strong>·</strong> 얼굴 각도 XYZ<br>
+            <strong>·</strong> 몸 각도 XYZ<br>
+            <strong>·</strong> 기본 표정 3종(웃음, 화남, 놀람)<br>
+            <strong>·</strong> 눈썹 (위 아래, 각도, 변형)<br>
+            <strong>·</strong> 머리카락 물리<br>
+            <strong>·</strong> 옷, 소품, 가슴 등 물리효과<br>
+          </div>
+        </div>
+
+        <div class="big-capsule">
+          <font color="#6f5053"><strong>일러스트만</strong><br>
+          <s>700,000원</s> <strong>400,000원</strong></font><br>
+          <div class="big-capsule-content">
+            <br>
+            <strong>·</strong> 디자인 시안 3개중 택 1<br>
+            <strong>·</strong> 버츄얼 캐릭터 일러스트 PNG<br>
+            <strong>·</strong> 파츠 분리 PSD파일<br>
+            <strong>·</strong> 기본 표정 3종 <br>(무표정, 웃음, 화남)<br>
+          </div>
+        </div>
+
+                <div class="big-capsule">
+          <font color="#6f5053"><strong>추가 옵션</strong><br>
+          <div class="big-capsule-content">
+            <br>
+            <strong>-일러스트 리깅 공통-</strong><br><br>
+            <strong>·</strong> 표정 추가 : 35,000원<br>(홍조, 하트눈, 창백 등)<br>
+            <strong>·</strong> 루프 애니메이션 표정 추가 : 50,000원<br>(빙글빙글, 반짝눈, 눈물, 땀 등)<br>
+            <strong>·</strong> 장식 추가 : 35,000원<br>
+            <strong>·</strong> 헤어스타일 추가 : 80,000원<br>
+            <strong>·</strong> 손 포즈, 소품 추가 : 80,000원<br>
+            <strong>·</strong> 의상 추가 : 100,000원<br>
+            <strong>·</strong> 의상 ON/OFF 작업 : 80,000원<br>
+            <strong>·</strong> 누드 바디 추가 : 80,000원<br><br>
+
+            <strong>-일러스트-</strong><br><br>
+            <strong>·</strong> 디자인 시안 추가<br>
+            <strong>·</strong> 캐릭터 삼면도 작업<br><br>
+
+            <strong>-리깅-</strong><br><br>
+            <strong>·</strong> 볼빵빵 표정 추가<br>
+            <strong>·</strong> 혀 내밀기 추가<br>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================
+       MENU 5 : 작업 과정
+       - 역할: 작업 플로우(캡슐 박스) 표시
+  ======================= -->
+  <section id="menu5" class="menu-section">
+    <div class="menu-header">작업 과정 <span>Process</span></div>
+    <div class="menu-content">
+      
+      <font color="#6f5053"><br><strong>일러스트</strong></font><br>
+      <div class="capsule-list">
+        <div class="capsule-box">시안 전달</div> ➝
+        <div class="capsule-box2">컨펌</div> ➝
+        <div class="capsule-box">채색 전달</div> ➝
+        <div class="capsule-box2">컨펌</div> ➝
+        <div class="capsule-box">일러스트 완성</div> ➝
+        <div class="capsule-box">표정+추가파츠</div> ➝
+        <div class="capsule-box">파츠분리</div>
+      </div>
+
+      <font color="#6f5053"><strong>리깅</strong></font><br>
+      <div class="capsule-list">
+        <div class="capsule-box">얼굴 리깅</div> ➝
+        <div class="capsule-box2">컨펌</div> ➝
+        <div class="capsule-box">몸 리깅</div> ➝
+        <div class="capsule-box2">컨펌</div> ➝
+        <div class="capsule-box">표정+추가파츠</div> ➝
+        <div class="capsule-box2">컨펌</div> ➝
+        <div class="capsule-box">최종 마무리</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================
+       MENU 6 : 안내 사항
+       - 역할: 공지/규정 텍스트 + 사용범위 표
+  ======================= -->
+  <section id="menu6" class="menu-section">
+    <div class="menu-header">신청 전 안내 사항 <span>Notice</span></div>
+
+    <div class="menu-content">
+
+      <!-- 안내 텍스트 박스 -->
+      <div class="single-box-list">
+        <div class="single-box">
+          <font color="#6f5053"><strong>기본 안내</strong></font><br>
+            <div class="single-box-content">
+                <strong>·</strong> 모든 작업물의 저작권은 <strong>저(루르메)에게</strong> 있습니다.<br>
+                <strong>·</strong> 작업물의 무단 배포, 2차 가공을 금지합니다.<br>
+                <strong>·</strong> 제작되는 모든 작업물은 방송용입니다.<br>
+                <strong>·</strong> 저작권 구매 여부와 상관없이 작업물의 <strong>AI학습을 금지</strong>합니다.<br>
+                <strong>·</strong> <strong>작업난이도</strong>에 따라 추가금이 발생할 수 있습니다.<br>
+                <strong>·</strong> 예약 시 <strong>금액 전체를 결제</strong>해주셔야 예약이 확정됩니다.<br>
+                <strong>·</strong> 일방적으로 예약 파기 시 <strong>10%의 위약금</strong>이 발생합니다.<br>
+                <strong>·</strong> 작업물은 모두 <strong>포트폴리오 샘플</strong>로 사용될 수 있습니다.<br>
+                비공개를 원하실 경우 추가금 지불을 해주셔야 합니다.<br>
+                <strong>·</strong> 작업물의 <strong>중간과정이 SNS에 업로드</strong> 될 수 있습니다.<br>
+                원하지 않으시면 미리 말씀해주세요.<br><br>
+                </div>
+
+                <font color="#6f5053"><strong>예약 및 환불 안내</strong></font><br>
+
+                <div class="single-box-content">
+                    <strong>·</strong> 결제 전 문의 먼저 부탁드립니다.<br>
+                    <strong>·</strong> 작업 예약은 총 금액 결제 후 확정됩니다. 예약 후 파기(취소) 시, 총 금액의 10% 위약금이 발생합니다. <br>
+                    <strong>·</strong> 캐릭터 컨셉이 없거나 애매하신 경우 예약 확정 후 작업 시작 전에 문의를 통해 자세한 상담이 가능합니다.<br>
+                    <strong>·</strong> 컨펌 단계에서 요청하신 수정 사항은 최대한 반영해 드립니다.<br>
+                    
+                </div>
+            </div>
+
+        <div class="single-box">
+          <font color="#6f5053"><strong>작업 안내</strong></font><br>
+            <div class="single-box-content">
+                <strong>·</strong> 작업 기간은 결제 확인 후 작업 시작일부터 최소 1주, 최대 1달이며 평균 작업 기간은 1주~2주입니다.<br>
+                <strong>·</strong> 예상보다 작업이 일찍 마무리될 경우, 예정일보다 먼저 전달해 드립니다.<br><br>
+            </div>
+
+            <font color="#6f5053"><strong>파일 전달</strong></font><br>
+
+            <div class="single-box-content">
+                <strong>·</strong> 캐릭터 일러스트 작업 완료 후 파츠분리가 되어있는 PSD파일을 전달해 드립니다.<br>
+                <strong>·</strong> 리깅 작업이 완료되면 VTube Studio에서 사용할 수 있는 실행 파일(.moc3, .physics3.json, .cdi3.json 등)을 압축하여 전달해 드립니다.<br>
+                <strong>·</strong> 저작권 구매시 모델 수정이 가능한 cmo3 원본 파일을 제공해 드립니다.<br><br>
+            </div>
+
+            <font color="#6f5053"><strong>A/S 안내</strong></font><br>
+
+            <div class="single-box-content">
+                <strong>·</strong> 작업물 전달 후 1년동안 Live2D의 기술적 하자로 인한 수정이 가능합니다.<br>
+                <strong>·</strong> 1년이 경과한 작업물이나 의뢰인의 부주의로 인한 파일 손상, VTube Studio 업데이트로 인한 문제 등은 수정이 어렵거나 유상으로 진행될 수 있습니다.<br>
+            </div>
+        </div>
+      </div>
+
+      <!-- 사용 범위 표 -->
+      <div class="table-wrap">
+        <table class="info-table" role="table">
+          <tbody>
+            <tr>
+              <th>사용 범위</th>
+              <td><strong>추가금</strong></td>
+              <td><strong>생방송</strong></td>
+              <td><strong>유튜브</strong></td>
+              <td><strong>타 작가 의뢰</strong></td>
+              <td><strong>3D 제작</strong></td>
+              <td><strong>굿즈 제작</strong></td>
+            </tr>
+            <tr>
+              <th>방송용</th>
+              <td>없음</td>
+              <td>O</td>
+              <td>O</td>
+              <td>X</td>
+              <td>X</td>
+              <td>X</td>
+            </tr>
+            <tr>
+              <th>저작권 구매</th>
+              <td>20만원</td>
+              <td>O</td>
+              <td>O</td>
+              <td>O</td>
+              <td>O</td>
+              <td>O</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================
+       MENU 7 : 신청 양식
+       - 역할: 입력 폼, 옵션 선택, 견적 계산, 복사/초기화 기능
+  ======================= -->
+  <section id="menu7" class="menu-section">
+    <div class="menu-header">작업 신청 양식 <span>Application</span></div>
+
+    <div class="menu-content">
+
+      <div class="apply-form">
+
+        <!-- 1~3 기본 정보 -->
+        <div class="apply-row apply-row-3">
+
+          <!-- 1. 신청자 닉네임 -->
+          <div class="apply-box">
+            <div class="apply-label">1. 신청자 닉네임</div>
+            <input id="nickname" type="text" placeholder="신청자분의 닉네임 혹은 방송용 닉네임">
+          </div>
+
+          <!-- 2. 방송 플랫폼 -->
+          <div class="apply-box">
+            <div class="apply-label">2. 방송 플랫폼</div>
+            <input id="platform" type="text" placeholder="방송을 하고 계시거나 예정인 플랫폼명">
+          </div>
+
+          <!-- 3. 작업 신청 종류 -->
+		<div class="apply-box">
+  		<div class="apply-label">3. 작업 신청 종류</div>
+
+  		<select id="workType">
+  		  <option value="illust-rig" data-price="700000">
+  		    Live2D 일러스트+리깅
+  		  </option>
+   		 <option value="illust-only" data-price="400000">
+    		  Live2D 일러스트만
+ 		   </option>
+		  </select>
+		</div>
+
+        </div>
+
+        <!-- 4. 추가 옵션 (일러스트 / 리깅 별도 그룹) -->
+        <div class="option-section" data-option-type="illust-rig">
+
+  <div class="apply-box full">
+    <div class="apply-label">4. 일러스트+리깅 추가 옵션</div>
+
+    <div class="option-overlay"></div>
+
+  <div class="option-list">
+
+    <!-- 수량 옵션 (최대 3) -->
+<div class="quantity-option" data-name="표정 추가" data-price="20000" data-max="3">
+  	<div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">표정 추가</div>
+    <div class="option-price">+20,000원</div>
+  </div>
+</div>
+
+    <div class="quantity-option" data-name="장식 추가" data-price="30000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">장식 추가</div>
+    <div class="option-price">+30,000원</div>
+  </div>
+</div>
+
+    <div class="quantity-option" data-name="루프 애니 표정" data-price="35000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">루프 애니 표정</div>
+    <div class="option-price">+35,000원</div>
+  </div>
+</div>
+
+
+    <div class="quantity-option" data-name="헤어스타일 추가" data-price="80000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">헤어스타일 추가</div>
+    <div class="option-price">+80,000원</div>
+  </div>
+</div>
+
+    <div class="quantity-option" data-name="손 포즈, 소품" data-price="80000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">손 포즈, 소품</div>
+    <div class="option-price">+80,000원</div>
+  </div>
+</div>
+
+
+    <div class="quantity-option" data-name="의상 추가" data-price="100000" data-max="3">
+            <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">의상 추가</div>
+    <div class="option-price">+100,000원</div>
+  </div>
+</div>
+
+    <div class="quantity-option" data-name="디자인 시안 추가" data-price="20000" data-max="3">
+             <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">디자인 시안 추가</div>
+    <div class="option-price">+20,000원</div>
+  </div>
+</div>
+
+    <!-- 체크박스 유지 -->
+        <label class="option-item">
+      <input type="checkbox" data-price="30000" data-name="ON/OFF 의상">
+      <div class="option-text">
+        <span class="option-title">볼빵빵</span>
+        <span class="option-price">+30,000원</span>
+      </div>
+    </label>
+
+            <label class="option-item">
+      <input type="checkbox" data-price="30000" data-name="혀 내밀기">
+      <div class="option-text">
+        <span class="option-title">혀 내밀기</span>
+        <span class="option-price">+30,000원</span>
+      </div>
+    </label>
+
+        <label class="option-item">
+      <input type="checkbox" data-price="80000" data-name="ON/OFF 의상">
+      <div class="option-text">
+        <span class="option-title">ON/OFF 의상</span>
+        <span class="option-price">+80,000원</span>
+      </div>
+    </label>
+
+    <label class="option-item">
+      <input type="checkbox" data-price="80000" data-name="누드 바디 추가">
+      <div class="option-text">
+        <span class="option-title">누드 바디 추가</span>
+        <span class="option-price">+80,000원</span>
+      </div>
+    </label>
+
+    <label class="option-item">
+      <input type="checkbox" data-price="150000" data-name="캐릭터 삼면도">
+      <div class="option-text">
+        <span class="option-title">캐릭터 삼면도</span>
+        <span class="option-price">+150,000원</span>
+      </div>
+    </label>
+
+  </div>
+</div>
+
+</div>
+
+          <!-- 일러스트 추가 옵션 -->
+          <div class="option-section" data-option-type="illust-only">
+
+  <div class="apply-box full">
+    <div class="apply-label">4. 일러스트 추가 옵션</div>
+
+    <div class="option-overlay"></div>
+
+  <div class="option-list">
+
+
+
+    <div class="quantity-option" data-name="표정 추가" data-price="10000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">표정 추가</div>
+    <div class="option-price">+10,000원</div>
+  </div>
+</div>
+
+
+    <div class="quantity-option" data-name="장식 추가" data-price="20000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">장식 추가</div>
+    <div class="option-price">+20,000원</div>
+  </div>
+</div>
+
+
+    <div class="quantity-option" data-name="루프 애니 표정" data-price="15000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">루프 애니 표정</div>
+    <div class="option-price">+15,000원</div>
+  </div>
+</div>
+
+    <div class="quantity-option" data-name="헤어스타일 추가" data-price="50000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">헤어스타일 추가</div>
+    <div class="option-price">+50,000원</div>
+  </div>
+</div>
+
+    <div class="quantity-option" data-name="손 포즈, 소품" data-price="50000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">손 포즈, 소품</div>
+    <div class="option-price">+50,000원</div>
+  </div>
+</div>
+
+    <div class="quantity-option" data-name="의상 추가" data-price="80000" data-max="3">
+      <div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">의상 추가</div>
+    <div class="option-price">+80,000원</div>
+  </div>
+</div>
+
+<!-- 수량 옵션 (최대 3) -->
+<div class="quantity-option" data-name="디자인 시안 추가" data-price="20000" data-max="3">
+  	<div class="qty-control">
+    	<button class="qty-btn plus"></button>
+    	<div class="qty-value">0</div>
+    	<button class="qty-btn minus"></button>
+  </div>
+
+  <div class="option-text">
+    <div class="option-title">디자인 시안 추가</div>
+    <div class="option-price">+20,000원</div>
+  </div>
+</div>
+
+
+    <!-- 체크박스 유지 -->
+    <label class="option-item">
+      <input type="checkbox" data-price="50000" data-name="ON/OFF 의상">
+      <div class="option-text">
+        <span class="option-title">ON/OFF 의상</span>
+        <span class="option-price">+50,000원</span>
+      </div>
+    </label>
+
+    <label class="option-item">
+      <input type="checkbox" data-price="50000" data-name="누드 바디 추가">
+      <div class="option-text">
+        <span class="option-title">누드 바디 추가</span>
+        <span class="option-price">+50,000원</span>
+      </div>
+    </label>
+
+    <label class="option-item">
+      <input type="checkbox" data-price="150000" data-name="캐릭터 삼면도">
+      <div class="option-text">
+        <span class="option-title">캐릭터 삼면도</span>
+        <span class="option-price">+150,000원</span>
+      </div>
+    </label>
+
+  </div>
+</div>
+
+</div>
+
+        <!-- 5~7 하단 영역 -->
+        <div class="apply-row apply-row-3">
+
+          <!-- 5. 기타 (저작권, 비공개) -->
+          <div class="apply-box">
+            <div class="apply-label">5. 기타</div>
+
+            <select id="copyrightSelect">
+              <option value="0">저작권 비구매</option>
+              <option value="200000">저작권 구매</option>
+            </select>
+
+            <label class="option-item">
+              <input type="checkbox" id="privateOption" data-price="50000" data-name="비공개 요청" />
+              <div class="option-textextra">
+                <span class="option-title">비공개 요청</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- 6. 신청 표정 종류 -->
+          <div class="apply-box">
+            <div class="apply-label">6. 신청 표정 종류</div>
+            <textarea id="expression" placeholder="예시: 홍조/하트눈/창백/빙글빙글/눈물 등"></textarea>
+          </div>
+
+          <!-- 7. 추가 설명 -->
+          <div class="apply-box">
+            <div class="apply-label">7. 캐릭터 설명 & 설정</div>
+            <textarea id="characterDesc" placeholder="캐릭터 컨셉, 성격, 헤어, 눈색, 평소 표정, 체형 등 
+이미지가 있으신 경우 문의로 첨부해주시면 좋습니다."></textarea>
+          </div>
+
+          <!-- 8. 추가 설명 -->
+          <div class="apply-box">
+            <div class="apply-label">8. 추가 설명</div>
+            <textarea id="extraDesc" placeholder="자유롭게 작성해주세요."></textarea>
+          </div>
+
+        </div>
+
+        <!-- 예상 견적 박스 -->
+        <div class="estimate-box">
+          <div class="estimate-title">예상 견적</div>
+          <div class="estimate-price">700,000원</div>
+          <div class="estimate-desc">(옵션 선택 금액 포함)</div>
+          <div class="estimate-options" id="estimateText">선택한 옵션 텍스트 출력</div>
+        </div>
+
+        <!-- 하단 버튼 -->
+        <div class="apply-actions">
+          <button type="button" id="copyFormBtn">양식 복사</button>
+          <button type="button" id="resetForm">초기화</button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- 우측 하단 메뉴 리스트 복귀 버튼 -->
+<div class="menu-back-btn" id="menuBackBtn">MENU</div>
+
+<!-- 분리된 JS 파일 -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
